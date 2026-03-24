@@ -1,0 +1,270 @@
+/* --- PAGE DE CONNEXION --- */
+.login-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #adc8f7 0%, #5292f9 100%);
+}
+
+.login-card {
+  background: rgb(252, 252, 252);
+  padding: 40px;
+  border-radius: 55px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-header .material-icons {
+  font-size: 50px;
+  color: #010a67;
+  margin-bottom: 10px;
+}
+
+.login-header h1 {
+  color: #010a67;
+  font-size: 28px;
+  margin: 0;
+}
+
+.login-form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-field {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #d1d1d1;
+}
+
+.input-field input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: center;
+  font-size: 20px;
+}
+
+.btn-login {
+  background: #010a67;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-login:hover {
+  background: #000000aa;
+}
+
+.btn-secondary {
+  background: none;
+  border: none;
+  color: #000000;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 20px;
+}
+
+.btn-secondary:hover {
+  color: #000000;
+}
+
+/* --- HEADER --- */
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  background: rgb(221, 223, 236);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.project-title {
+  font-size: 40px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-menu-deconnexion {
+  display: flex;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background: #e9edf1;
+  transform: translateY(-1px);
+}
+
+.nav-btn.active {
+  background: #000000;
+  color: #ffffff;
+}
+
+.logout-btn {
+  background: #fbfbfb ;
+  color: red ;
+}
+
+.logout-btn:hover {
+  background: #e9edf1 ;
+}
+
+/* --- CAMERA + CAPTEURS --- */
+.disposition_camera {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.taille_camera {
+  height: 750px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: black;
+  position: relative;
+}
+
+.disposition_video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.disposition_donnees_capteur {
+  display: grid;
+  gap: 12px;
+  height: 750px;
+}
+
+.stat-box {
+  background: #e7e9ff;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 8px rgb(255, 255, 255);
+}
+
+.stat-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.ecriture_donnees_capteurs{
+    color: rgb(0, 0, 0);
+}
+
+.stat-text strong {
+  font-size: 25px;
+}
+
+/* --- SWITCH & SLIDER --- */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #ccc;
+  transition: .4s;
+  border-radius: 20px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px; width: 14px;
+  left: 3px; bottom: 3px;
+  background: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider { background: #2ecc71; }
+input:checked + .slider:before { transform: translateX(20px); }
+
+/* --- GRAPHIQUES --- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.chart-item {
+  height: 700px;
+  background: rgb(255, 255, 255);
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+canvas {
+  width: 100% ;
+  height: 100% ;
+}
+
+.chart-title {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 550;
+  color: #000000;
+}
+
+/* --- STATUS INDICATOR --- */
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #000000;
+}
+
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: red;
+}
+
+.dot.online { background: #2ecc71; }

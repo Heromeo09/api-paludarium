@@ -1,0 +1,115 @@
+<div class="login-page" *ngIf="!estConnecte">
+  <div class="login-card">
+    <div class="login-header">
+      <span class="material-icons">{{ modeInscription ? 'person_add' : 'lock' }}</span>
+      <h1>{{ modeInscription ? 'Inscription' : 'Connexion' }}</h1>
+      <h2>Paludarium connecté</h2>
+      <p>{{ modeInscription ? 'Créez vos identifiants' : 'Accès sécurisé' }}</p>
+    </div>
+    <div class="login-form">
+      <div class="input-field" *ngIf="modeInscription">
+        <input type="email" placeholder="Email" [(ngModel)]="emailUtilisateur">
+      </div>
+      <div class="input-field">
+        <input type="text" placeholder="Email de connexion" [(ngModel)]="emailUtilisateur">
+      </div>
+      <div class="input-field">
+        <input type="password" placeholder="Mot de passe" [(ngModel)]="mdpUtilisateur">
+      </div>
+      <button class="btn-login" (click)="modeInscription ? inscrire() : connexion()">
+        {{ modeInscription ? "S'inscrire" : "Se connecter" }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="app-container" *ngIf="estConnecte">
+  <header class="main-header">
+    <div class="project-title" (click)="changerPage('live')">
+      🌿 Paludarium connecté
+    </div>
+
+    <nav class="nav-menu">
+      <button class="nav-btn" [class.active]="pageActive === 'live'" (click)="changerPage('live')">
+        <span class="material-icons">videocam</span> 
+      </button>
+      <button class="nav-btn" [class.active]="pageActive === 'charts'" (click)="changerPage('charts')">
+        <span class="material-icons">show_chart</span> 
+      </button>
+      
+      <button class="nav-btn" [class.active]="pageActive === 'profil'" (click)="changerPage('profil')">
+        <span class="material-icons">account_circle</span>
+      </button>
+    </nav>
+
+    <div class="status-indicator">
+      <span class="dot" [class.online]="statusMessage.includes('Connecté')"></span>
+      {{ statusMessage }}
+    </div>
+  </header>
+
+  <main class="content-layout">
+    <ng-container *ngIf="pageActive === 'live'">
+      <div class="live-dashboard">
+        <div class="disposition_camera">
+          <div class="taille_camera">
+            <video autoplay muted loop playsinline controls class="disposition_video">
+              <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+            </video>
+          </div>
+
+          <div class="disposition_donnees_capteur">
+            <div class="stat-box air">
+              <div class="stat-text"><strong>{{ donneesCapteurs.temperature_air }}°C</strong></div>
+              <span class="ecriture_donnees_capteurs">Temperature de l'air</span>
+            </div>
+            <div class="stat-box hum">
+              <div class="stat-text"><strong>{{ donneesCapteurs.humidite }}%</strong></div>
+              <span class="ecriture_donnees_capteurs">Humidité</span>
+            </div>
+            <div class="stat-box eau">
+              <div class="stat-text"><strong>{{ donneesCapteurs.temperature_eau }}°C</strong></div>
+              <span class="ecriture_donnees_capteurs">Temperature de l'eau</span>
+            </div>
+            <div class="stat-box lum">
+              <div class="stat-text"><strong>{{ donneesCapteurs.luminosite }} lx</strong></div>
+              <span class="ecriture_donnees_capteurs">Luminosité</span>
+            </div>
+            
+            <div class="stat-box led" *ngIf="utilisateurRole === 'admin'">
+              <div class="stat-text"><input type="range" min="0" max="255" class="custom-slider"></div>
+              <span class="ecriture_donnees_capteurs">Gérer la luminosité</span>
+            </div>
+            <div class="stat-box pump" *ngIf="utilisateurRole === 'admin'">
+              <div class="stat-text"><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+              <span class="ecriture_donnees_capteurs">Pompe à eau</span>
+            </div>
+
+            <div class="stat-box level">
+              <div class="stat-text"><strong>{{ donneesCapteurs.niveau_eau }}</strong></div>
+              <span class="ecriture_donnees_capteurs">Niveau d'eau</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <section class="charts-page" *ngIf="pageActive === 'charts'">
+      <div class="charts-grid">
+        <div class="chart-item"><canvas id="chartAir"></canvas><p class="chart-title">Température de l'air</p></div>
+        <div class="chart-item"><canvas id="chartHum"></canvas><p class="chart-title">Humidité</p></div>
+        <div class="chart-item"><canvas id="chartEau"></canvas><p class="chart-title">Température de l'eau</p></div>
+        <div class="chart-item"><canvas id="chartLum"></canvas><p class="chart-title">Luminosité</p></div>
+      </div>
+    </section>
+
+    <ng-container *ngIf="pageActive === 'profil'">
+      <app-profil 
+        [email]="emailActuel" 
+        [role]="utilisateurRole" 
+        (onDeconnexion)="deconnexion()">
+      </app-profil>
+    </ng-container>
+
+  </main>
+</div>

@@ -1,0 +1,36 @@
+<div class="profil-container">
+  <div class="profil-card">
+    <div class="profil-header">
+      <span class="material-icons avatar">account_circle</span>
+      <h2>Mon Profil</h2>
+    </div>
+
+    <div class="info-section">
+      <p><strong>Email :</strong> {{ email }}</p>
+      <p><strong>Rôle :</strong> <span class="badge" [class.admin]="role === 'admin'">{{ role | uppercase }}</span></p>
+    </div>
+
+    <div class="admin-section" *ngIf="role === 'admin'">
+      <hr>
+      <h3>Créer un utilisateur (Invité)</h3>
+      <p class="hint">Remplissez les informations pour le nouvel accès au Paludarium.</p>
+      
+      <div class="form-group">
+        <input type="text" placeholder="Nom de l'utilisateur" [(ngModel)]="nouvelInviteNom">
+        <input type="email" placeholder="Adresse Email" [(ngModel)]="nouvelInviteEmail">
+        <input type="password" placeholder="Mot de passe" [(ngModel)]="nouvelInviteMdp">
+        <input type="text" placeholder="Adresse IP du Pi (ex: 192.168.1.15)" [(ngModel)]="nouvelInviteIp">
+        
+        <button class="btn-action" (click)="creerInvite()">
+          <span class="material-icons">person_add</span> Créer l'accès
+        </button>
+      </div>
+    </div>
+
+    <hr>
+    
+    <button class="btn-logout" (click)="demanderDeconnexion()">
+      <span class="material-icons">logout</span> Se déconnecter
+    </button>
+  </div>
+</div>
